@@ -1,7 +1,7 @@
 {
-  "name": "Eunssam & 유영하다 Office",
-  "short_name": "비서실",
-  "description": "Eunssam & 유영하다 공동 비서실 대시보드",
+  "name": "언니들의 비서실",
+  "short_name": "언니들의 비서실",
+  "description": "언니들의 비서실 — 은😻 언니 & 유영하다 5개 파트 대시보드",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
