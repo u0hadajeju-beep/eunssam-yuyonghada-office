@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eunssam &amp; 유영하다 Office</title>
+<meta name="description" content="Eunssam & 유영하다 공동 비서실 대시보드">
+<meta name="theme-color" content="#F8F2E7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="비서실">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+  :root{
+    --cream:#F8F2E7;
+    --cream-2:#FBF6EE;
+    --card:#FFFDF9;
+    --ink:#2E2823;
+    --ink-soft:#5B5147;
+    --muted:#948779;
+    --line:#EDE3D4;
+    --lav:#A08BD8;
+    --orange:#E8944A;
+    --blue:#6C93C9;
+    --sage:#6FA08C;
+    --rose:#D0796E;
+    --shadow:0 6px 22px rgba(120,94,62,.08);
+    --shadow-soft:0 3px 10px rgba(120,94,62,.07);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(120% 60% at 50% -10%, #FFF9EE 0%, rgba(255,249,238,0) 60%),
+      linear-gradient(180deg,#F9F3E9 0%, #F5ECDE 100%);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-.01em;
+    padding:calc(14px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));
+    min-height:100vh;
+  }
+  .app{max-width:460px;margin:0 auto;}
+
+  /* ---------- header ---------- */
+  .top{
+    display:flex;flex-direction:column;gap:7px;margin:2px 2px 14px;
+  }
+  .top-row{display:flex;align-items:center;gap:10px;}
+  .head-side{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;}
+  .mark{
+    flex:0 0 auto;width:40px;height:40px;border-radius:13px;
+    background:linear-gradient(145deg,#C9B8F2,#A08BD8);
+    display:flex;align-items:center;justify-content:center;gap:3px;
+    box-shadow:0 4px 10px rgba(160,139,216,.35);
+  }
+  .mark i{display:block;background:#fff;}
+  .mark .o{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 -1.5px 0 rgba(0,0,0,.06);}
+  .mark .n{width:11px;height:11px;border-radius:3px;border-bottom-left-radius:12px;border-top-right-radius:3px;
+           clip-path:polygon(0 0,26% 0,26% 72%,100% 72%,100% 100%,0 100%);background:#FFE3C4;}
+  .titles{min-width:0;flex:1 1 auto;}
+  .titles h1{
+    margin:0;font-size:18.5px;line-height:1.2;letter-spacing:-.03em;font-weight:800;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .titles p{margin:3px 0 0;font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:-.01em;}
+  .snapshot{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+    background:#FFFDF9;border:1px solid var(--line);border-radius:999px;
+    padding:5px 9px;font-size:9.5px;font-weight:800;color:#8A7A66;letter-spacing:.06em;
+    box-shadow:var(--shadow-soft);white-space:nowrap;
+  }
+  .snapshot b{display:block;width:6px;height:6px;border-radius:50%;background:#E9B457;}
+
+  .mini{
+    display:inline-flex;align-items:center;gap:5px;background:#FFFDF9;border:1px solid var(--line);
+    border-radius:999px;padding:3px 4px 3px 9px;font-size:10px;font-weight:800;color:var(--ink-soft);
+    box-shadow:var(--shadow-soft);
+  }
+  .mini span.ch{
+    width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:10px;font-weight:900;color:#fff;line-height:1;
+  }
+  .mini.lav span.ch{background:linear-gradient(145deg,#B9A6EC,#A08BD8);}
+  .mini.org span.ch{background:linear-gradient(145deg,#F2AC69,#E8944A);}
+
+  /* ---------- tabs ---------- */
+  .tabs{
+    display:flex;gap:7px;overflow-x:auto;padding:2px 2px 4px;margin:0 0 14px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{
+    flex:0 0 auto;appearance:none;border:1px solid var(--line);background:#FFFDF9;color:var(--ink-soft);
+    border-radius:999px;padding:8px 13px;font-size:12px;font-weight:700;letter-spacing:-.02em;
+    font-family:inherit;cursor:pointer;box-shadow:var(--shadow-soft);
+    transition:background .18s,color .18s,transform .18s,border-color .18s;
+    display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  }
+  .tab:active{transform:scale(.97);}
+  .tab[aria-selected="true"]{background:#2E2823;color:#FFF7EA;border-color:#2E2823;box-shadow:0 5px 14px rgba(46,40,35,.22);}
+  .tab .t-ic{font-size:12px;line-height:1;}
+
+  /* ---------- cards ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+    padding:16px;margin:0 0 14px;
+  }
+  .label{
+    display:flex;align-items:center;gap:7px;font-size:9.5px;font-weight:900;letter-spacing:.14em;
+    color:#A6957F;text-transform:uppercase;margin:0 0 10px;
+  }
+  .label::before{content:"";display:block;width:14px;height:2px;border-radius:2px;background:#D9C7AC;}
+
+  /* hero */
+  .hero{
+    background:linear-gradient(135deg,#FFFBF1 0%,#FCF0DC 55%,#FAE7CC 100%);
+    border-color:#F1E1C9;position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-46px;top:-46px;width:130px;height:130px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.85),rgba(255,255,255,0) 70%);
+  }
+  .hero h2{margin:0;font-size:20px;line-height:1.38;font-weight:800;letter-spacing:-.035em;position:relative;z-index:1;}
+  .hero h2 em{font-style:normal;padding:0 2px;border-radius:4px;background:linear-gradient(180deg,rgba(255,255,255,0) 58%,rgba(248,206,120,.55) 58%);}
+  .hero p{margin:8px 0 14px;font-size:12px;color:#8C7B66;font-weight:600;line-height:1.5;position:relative;z-index:1;}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1;}
+  .chip{
+    display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.85);border:1px solid rgba(232,216,192,.9);
+    border-radius:999px;padding:6px 10px;font-size:10.5px;font-weight:800;color:#6F6252;
+    box-shadow:0 2px 6px rgba(150,120,80,.07);white-space:nowrap;
+  }
+  .chip i{display:block;width:6px;height:6px;border-radius:50%;background:#8FB37E;}
+  .chip.red i{background:#D46A56;}
+  .chip.org i{background:#E8944A;}
+
+  /* map */
+  .map-card{padding:14px 12px 12px;}
+  .map-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px;margin-bottom:10px;}
+  .map-head .label{margin:0;font-size:9px;letter-spacing:.12em;}
+  .map-head .hint{font-size:9.5px;color:#B3A491;font-weight:700;letter-spacing:0;}
+  .map{
+    position:relative;width:100%;aspect-ratio:1/1;border-radius:16px;overflow:hidden;
+    background:#F6EBDA;border:1px solid #F1E5D3;
+  }
+  .map img{display:block;width:100%;height:100%;object-fit:cover;}
+  .pin{
+    position:absolute;transform:translate(-50%,-50%);appearance:none;font-family:inherit;
+    display:inline-flex;align-items:center;gap:4px;background:rgba(255,253,248,.97);color:#3D352C;
+    border:1px solid #EFE4D3;border-radius:999px;padding:4px 8px 4px 6px;
+    font-size:clamp(9.5px,2.7vw,11px);font-weight:800;letter-spacing:-.03em;line-height:1;
+    box-shadow:0 3px 9px rgba(90,70,45,.18),0 1px 0 rgba(255,255,255,.9) inset;
+    cursor:pointer;white-space:nowrap;transition:transform .16s,background .16s,color .16s,box-shadow .16s;
+    z-index:2;
+  }
+  .pin .dot{
+    width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:9px;line-height:1;flex:0 0 auto;
+  }
+  .pin .pip{position:absolute;top:-2px;right:-2px;width:7px;height:7px;border-radius:50%;
+    background:#D46A56;border:1.5px solid #FFFDF8;box-shadow:0 1px 3px rgba(0,0,0,.18);}
+  .pin:active{transform:translate(-50%,-50%) scale(.95);}
+  .pin.is-active{background:#2E2823;color:#FFF7EA;border-color:#2E2823;box-shadow:0 6px 16px rgba(46,40,35,.32);z-index:3;}
+  .pin.is-active .pip{background:#FFD27A;border-color:#2E2823;}
+
+  /* detail */
+  .detail{animation:pop .28s ease both;}
+  @keyframes pop{from{opacity:0;transform:translateY(7px);}to{opacity:1;transform:translateY(0);}}
+  .detail-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;}
+  .detail-head .em{
+    width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-size:19px;flex:0 0 auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);
+  }
+  .detail-head h3{margin:1px 0 2px;font-size:16.5px;font-weight:800;letter-spacing:-.03em;line-height:1.25;}
+  .detail-head p{margin:0;font-size:10.5px;color:var(--muted);font-weight:700;}
+  .back{
+    margin-left:auto;flex:0 0 auto;appearance:none;font-family:inherit;cursor:pointer;
+    background:#F7F1E7;border:1px solid var(--line);color:#7E7162;border-radius:999px;
+    padding:6px 9px;font-size:10px;font-weight:800;white-space:nowrap;
+  }
+  .back:active{background:#EFE5D5;}
+  .items{display:flex;flex-direction:column;gap:8px;}
+  .item{
+    background:#FFFDF9;border:1px solid #F2E9DC;border-radius:14px;padding:11px 12px;
+    display:flex;flex-direction:column;gap:5px;
+  }
+  .item.pri{background:#FFF8F1;border-color:#F6DCC4;}
+  .item-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .tag{
+    font-size:9px;font-weight:900;letter-spacing:.02em;border-radius:6px;padding:3px 6px;line-height:1;
+    background:#F1EBE0;color:#8B7C68;white-space:nowrap;
+  }
+  .tag.dday{background:#FBE4DF;color:#BF4E3A;}
+  .tag.today{background:#FCEBDD;color:#B5722C;}
+  .tag.priority{background:#FBF0CF;color:#9A7413;}
+  .tag.date{background:#E7F0E8;color:#4F7B5A;}
+  .tag.info{background:#EFEDF7;color:#6B5E9B;}
+  .item h4{margin:0;font-size:13px;font-weight:800;letter-spacing:-.03em;line-height:1.38;color:#352D26;}
+  .item p{margin:0;font-size:11px;color:#8E8170;font-weight:600;line-height:1.45;}
+  .empty{font-size:11.5px;color:#A69784;font-weight:700;padding:2px 2px 0;}
+
+  /* overview */
+  .ov-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;}
+  .ov-head .label{margin:0;}
+  .ov-head .cnt{font-size:9.5px;color:#B3A491;font-weight:800;}
+  .rows{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
+  .row{
+    display:flex;align-items:center;gap:10px;width:100%;text-align:left;appearance:none;font-family:inherit;
+    background:transparent;border:1px solid transparent;border-radius:14px;padding:9px 8px;cursor:pointer;
+    transition:background .16s,border-color .16s;
+  }
+  .row:active{background:#FBF5EA;border-color:#F0E6D6;}
+  .row .em{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 auto;}
+  .row .tx{min-width:0;flex:1 1 auto;}
+  .row .tx b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.03em;color:#372F28;margin-bottom:2px;}
+  .row .tx span{display:block;font-size:10.5px;color:#948779;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .row .go{flex:0 0 auto;font-size:12px;color:#C3B5A1;font-weight:900;}
+
+  footer{padding:6px 6px 0;text-align:center;}
+  footer p{margin:0;font-size:9.5px;color:#B0A28F;font-weight:700;letter-spacing:.02em;line-height:1.7;}
+  .dotsep{color:#D6C8B4;margin:0 5px;}
+
+  @media (max-width:359px){
+    body{padding-left:11px;padding-right:11px;}
+    .titles h1{font-size:17px;}
+    .tab{padding:7px 11px;font-size:11.5px;}
+    .card{padding:14px;}
+    .hero h2{font-size:18.5px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="top-row">
+      <div class="mark" aria-hidden="true"><i class="o"></i><i class="n"></i></div>
+      <div class="titles">
+        <h1>Eunssam &amp; 유영하다 Office</h1>
+        <p>공동 비서실 · 5개 파트 가동 중</p>
+      </div>
+    </div>
+    <div class="head-side">
+      <div class="snapshot"><b></b>SNAPSHOT · 11.30</div>
+      <span class="mini lav" aria-label="언니 ㅇ">언니<span class="ch">ㅇ</span></span>
+      <span class="mini org" aria-label="언니님 ㄴ">언니님<span class="ch">ㄴ</span></span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="파트 탭">
+    <button class="tab" role="tab" data-id="" aria-selected="true"><span class="t-ic">🏢</span>오피스</button>
+    <button class="tab" role="tab" data-id="teach" aria-selected="false"><span class="t-ic">🎓</span>강사 업무</button>
+    <button class="tab" role="tab" data-id="blog" aria-selected="false"><span class="t-ic">✍️</span>블로그·클립</button>
+    <button class="tab" role="tab" data-id="gallery" aria-selected="false"><span class="t-ic">🖼️</span>유영하다 갤러리</button>
+    <button class="tab" role="tab" data-id="travel" aria-selected="false"><span class="t-ic">✈️</span>여행 준비</button>
+    <button class="tab" role="tab" data-id="life" aria-selected="false"><span class="t-ic">🧺</span>개인·생활</button>
+  </nav>
+
+  <section class="card hero" id="hero">
+    <div class="label">WORKSPACE</div>
+    <h2>오늘 챙길 <em>5개 파트</em>가<br>준비돼 있어요</h2>
+    <p>지도 위 핀을 누르면 그 자리의 파트가 바로 열려요.</p>
+    <div class="chips">
+      <span class="chip"><i></i>가동 5파트</span>
+      <span class="chip red"><i></i>D-1 자립센터·클립</span>
+      <span class="chip org"><i></i>D-17 홋카이도</span>
+    </div>
+  </section>
+
+  <section class="card map-card" id="mapCard">
+    <div class="map-head">
+      <div class="label">OFFICE MAP · 5 ROOMS</div>
+      <div class="hint">핀을 눌러 이동</div>
+    </div>
+    <div class="map" id="map">
+      <img src="./office-map.png" alt="라일락 ㅇ 캐릭터와 오렌지 ㄴ 캐릭터가 함께 일하는 아이소메트릭 사무실" width="1024" height="1024" decoding="async">
+    </div>
+  </section>
+
+  <section class="card" id="detail" aria-live="polite"></section>
+
+  <footer>
+    <p>SNAPSHOT · 2026.11.30<span class="dotsep">·</span>다음 브리핑에서 업데이트</p>
+    <p>Eunssam &amp; 유영하다 Office<span class="dotsep">·</span>공동 비서실</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var PARTS = [
+    {
+      id:"teach", emoji:"🎓", name:"강사 업무", pin:"강사 업무", x:27, y:66,
+      accent:"#6C93C9", tint:"rgba(108,147,201,.14)",
+      meta:"자립센터 · 자격·커리어",
+      summary:"D-1 자립센터 마지막 수업 · DEQ 2회 · NIA 모집 체크",
+      items:[
+        {tag:"D-1 · 12/1", tone:"dday", title:"자립센터 마지막 수업", note:"퍼블로그 굿즈(노트·엽서) 도착 확인"},
+        {tag:"자격·커리어", tone:"info", title:"DEQ 디지털윤리자격 2회", note:"2027-04-01 원서접수 알림"},
+        {tag:"자격·커리어", tone:"info", title:"NIA 전문강사 모집 체크", note:"모집 공고·일정 확인"}
+      ]
+    },
+    {
+      id:"blog", emoji:"✍️", name:"블로그·클립", pin:"블로그·클립", x:74, y:64,
+      accent:"#E8944A", tint:"rgba(232,148,74,.15)",
+      meta:"소니아 블로그 · 인플루언서 · 클립",
+      summary:"1일 1발행 · 키워드 236개 · D-1 클립 미션",
+      items:[
+        {tag:"1일 1발행", tone:"info", title:"소니아 블로그 1일 1발행 목표", note:"임시저장 대기: 홋카이도 3탄, 6~7일차 등"},
+        {tag:"진행 중", tone:"info", title:"네이버 여행 인플루언서 키워드 챌린지", note:"현재 236개"},
+        {tag:"D-1 · 12/1", tone:"dday", title:"클립 챌린지 주간 미션 시작", note:"오늘 시작"},
+        {tag:"D-10 · 12/10", tone:"date", title:"크리에이터샵 '못산템' 이벤트", note:"참여 준비"}
+      ]
+    },
+    {
+      id:"gallery", emoji:"🖼️", name:"유영하다 갤러리", pin:"갤러리", x:55, y:15,
+      accent:"#A08BD8", tint:"rgba(160,139,216,.16)",
+      meta:"제주시 이도이동 · 대관·클래스",
+      summary:"네이버페이 거래중지 해제 최우선 · 스클 검수 · 12월 클래스",
+      items:[
+        {tag:"최우선", tone:"priority", title:"네이버페이 '거래중지' 확인 및 해제", note:"우선순위 최상 — 먼저 처리", pri:true},
+        {tag:"진행 중", tone:"info", title:"스페이스클라우드 검수 & 예약 기간 연장", note:"검수 결과 확인 후 기간 연장"},
+        {tag:"12월", tone:"date", title:"원데이클래스 · 비품 체크", note:"온풍기·간판·스크린 등"}
+      ]
+    },
+    {
+      id:"travel", emoji:"✈️", name:"여행 준비", pin:"여행 준비", x:19, y:29,
+      accent:"#6FA08C", tint:"rgba(111,160,140,.15)",
+      meta:"홋카이도 3주 · 2월 스키",
+      summary:"D-17 홋카이도 3주 · 숙소 7건 확정 · 2월 스키",
+      items:[
+        {tag:"D-17 · 12/17", tone:"dday", title:"홋카이도 3주 살기", note:"12/17 출발 ~ 1/9 귀국 · 아고다 숙소 7건 확정"},
+        {tag:"준비", tone:"info", title:"공항버스 · 노스컨트리 픽업", note:"픽업 시간·탑승 위치 확인"},
+        {tag:"2월", tone:"date", title:"야마가타 · 자오 스키장 일정", note:"2월 일정 잡기"}
+      ]
+    },
+    {
+      id:"life", emoji:"🧺", name:"개인·생활", pin:"개인·생활", x:46, y:87,
+      accent:"#D0796E", tint:"rgba(208,121,110,.15)",
+      meta:"오늘 일정 · 생활 체크",
+      summary:"오늘 가스검침 · 20:00 케넨님 수업 · 비즈월렛 정리",
+      items:[
+        {tag:"오늘 · 11/30", tone:"today", title:"가스검침", note:"오늘 중 처리"},
+        {tag:"오늘 20:00", tone:"today", title:"케넨님 블로그 수익화 수업", note:"저녁 8시"},
+        {tag:"생활 체크", tone:"info", title:"오빠 여드름 약", note:"챙겨두기"},
+        {tag:"생활 체크", tone:"info", title:"제주포스시스템 비즈월렛 정리", note:"정리해두기"}
+      ]
+    }
+  ];
+
+  var byId = {};
+  PARTS.forEach(function(p){ byId[p.id] = p; });
+
+  var mapEl = document.getElementById("map");
+  var detailEl = document.getElementById("detail");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var pins = {};
+  var current = null;
+
+  /* pins */
+  PARTS.forEach(function(p){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "pin";
+    b.setAttribute("data-id", p.id);
+    b.setAttribute("aria-label", p.name + " 파트 열기");
+    b.style.left = p.x + "%";
+    b.style.top = p.y + "%";
+    b.innerHTML = '<span class="dot" style="background:' + p.tint + '">' + p.emoji + '</span>' + p.pin + '<span class="pip"></span>';
+    b.addEventListener("click", function(){ select(p.id, true); });
+    mapEl.appendChild(b);
+    pins[p.id] = b;
+  });
+
+  function tabOf(id){
+    return tabs.filter(function(t){ return t.getAttribute("data-id") === id; })[0];
+  }
+
+  function renderOverview(){
+    var html = '<div class="ov-head"><div class="label">PARTS AT A GLANCE</div><div class="cnt">5개 파트</div></div>';
+    html += '<div class="empty">핀을 누르거나 아래 파트를 눌러 바로 열 수 있어요.</div><div class="rows">';
+    PARTS.forEach(function(p){
+      html += '<button class="row" type="button" data-open="' + p.id + '">' +
+        '<span class="em" style="background:' + p.tint + '">' + p.emoji + '</span>' +
+        '<span class="tx"><b>' + p.name + '</b><span>' + p.summary + '</span></span>' +
+        '<span class="go">›</span></button>';
+    });
+    html += '</div>';
+    detailEl.innerHTML = html;
+    Array.prototype.forEach.call(detailEl.querySelectorAll("[data-open]"), function(el){
+      el.addEventListener("click", function(){ select(el.getAttribute("data-open"), true); });
+    });
+    detailEl.style.borderColor = "";
+  }
+
+  function renderPart(p){
+    var html = '<div class="detail">';
+    html += '<div class="detail-head">' +
+      '<div class="em" style="background:' + p.tint + '">' + p.emoji + '</div>' +
+      '<div><h3>' + p.name + '</h3><p>' + p.meta + '</p></div>' +
+      '<button class="back" type="button" id="backBtn">← 오피스</button></div>';
+    html += '<div class="items">';
+    p.items.forEach(function(it){
+      html += '<div class="item' + (it.pri ? ' pri' : '') + '">' +
+        '<div class="item-top"><span class="tag ' + it.tone + '">' + it.tag + '</span></div>' +
+        '<h4>' + it.title + '</h4>' +
+        (it.note ? '<p>' + it.note + '</p>' : '') +
+        '</div>';
+    });
+    html += '</div></div>';
+    detailEl.innerHTML = html;
+    detailEl.style.borderColor = p.accent + "33";
+    document.getElementById("backBtn").addEventListener("click", function(){ select("", true); });
+  }
+
+  function select(id, scroll){
+    var p = id && byId[id] ? byId[id] : null;
+    current = p ? p.id : null;
+
+    tabs.forEach(function(t){ t.setAttribute("aria-selected", t.getAttribute("data-id") === (p ? p.id : "") ? "true" : "false"); });
+    PARTS.forEach(function(q){
+      if (pins[q.id]) pins[q.id].classList.toggle("is-active", !!p && q.id === p.id);
+    });
+    document.getElementById("hero").style.display = p ? "none" : "";
+
+    if (p) renderPart(p); else renderOverview();
+
+    try {
+      history.replaceState(null, "", p ? "#" + p.id : location.pathname + location.search);
+    } catch(e) {}
+
+    if (scroll){
+      var target = detailEl;
+      var y = target.getBoundingClientRect().top + window.pageYOffset - 12;
+      if (window.pageYOffset > y || Math.abs(window.pageYOffset - y) > 40){
+        try { window.scrollTo({top:y, behavior:"smooth"}); } catch(e){ window.scrollTo(0, y); }
+      }
+      var activeTab = tabOf(p ? p.id : "");
+      if (activeTab && activeTab.parentNode.scrollWidth > activeTab.parentNode.clientWidth){
+        activeTab.parentNode.scrollTo({left: activeTab.offsetLeft - 12, behavior:"smooth"});
+      }
+    }
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener("click", function(){ select(t.getAttribute("data-id"), true); });
+  });
+
+  var initial = (location.hash || "").replace("#","");
+  select(byId[initial] ? initial : "", false);
+})();
+</script>
+</body>
+</html>
