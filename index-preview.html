@@ -257,8 +257,8 @@
   }
 
   /* 커피 김 */
-  .steam{position:absolute;left:69.4%;top:46%;width:9%;height:14%;transform:translateX(-50%);pointer-events:none;z-index:1;overflow:visible;}
-  .steam path{fill:none;stroke:rgba(255,255,255,.9);stroke-width:2.1;stroke-linecap:round;opacity:0;animation:steamRise 4.8s ease-in-out infinite;}
+  .steam{position:absolute;left:69.4%;top:45%;width:10%;height:15%;transform:translateX(-50%);pointer-events:none;z-index:3;overflow:visible;}
+  .steam path{fill:none;stroke:rgba(255,255,255,.95);stroke-width:2.7;stroke-linecap:round;opacity:0;filter:drop-shadow(0 0 2px rgba(255,255,255,.8));animation:steamRise 4.8s ease-in-out infinite;}
   .steam path:nth-child(2){animation-delay:-1.6s;stroke:rgba(255,248,235,.8);}
   .steam path:nth-child(3){animation-delay:-3.2s;stroke:rgba(255,252,245,.7);}
   @keyframes steamRise{
@@ -270,8 +270,9 @@
 
   /* 떠다니는 반짝임 */
   .mote{
-    position:absolute;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:1;mix-blend-mode:screen;
-    background:radial-gradient(circle,#FFF6DC 0%,rgba(255,232,180,.55) 45%,rgba(255,232,180,0) 72%);
+    position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:1;
+    background:radial-gradient(circle,#FFFEF8 0%,rgba(255,238,196,.9) 42%,rgba(255,238,196,0) 72%);
+    box-shadow:0 0 7px rgba(255,226,164,.65);
     animation:drift var(--dur,9s) linear infinite;animation-delay:var(--d,0s);
   }
   @keyframes drift{
@@ -288,8 +289,8 @@
     font-family:inherit;-webkit-tap-highlight-color:transparent;
   }
   .hotspot .aura{
-    position:absolute;inset:16%;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
-    background:radial-gradient(circle,rgba(255,255,255,.6) 0%,rgba(255,247,222,.3) 46%,rgba(255,247,222,0) 74%);
+    position:absolute;inset:16%;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(255,255,255,.72) 0%,rgba(255,248,225,.34) 46%,rgba(255,248,225,0) 74%);
     animation:auraPulse 4.3s ease-in-out infinite;
   }
   #hotBunny .aura{animation-delay:-2.1s;}
