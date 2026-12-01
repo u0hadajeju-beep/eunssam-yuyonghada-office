@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>언니들의 비서실</title>
-<meta name="description" content="언니들의 비서실 — 은😻 언니 & 유영하다 5개 파트 대시보드">
+<meta name="description" content="언니들의 비서실 — 은😻 언니 & 유영하다 · 클로드 6개 파트 대시보드">
 <meta name="theme-color" content="#F8F2E7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -26,6 +26,7 @@
     --blue:#6C93C9;
     --sage:#6FA08C;
     --rose:#D0796E;
+    --clay:#D97757;
     --shadow:0 6px 22px rgba(120,94,62,.08);
     --shadow-soft:0 3px 10px rgba(120,94,62,.07);
   }
@@ -86,6 +87,7 @@
   }
   .mini.lav span.ch{background:linear-gradient(145deg,#B9A6EC,#A08BD8);}
   .mini.org span.ch{background:linear-gradient(145deg,#F2AC69,#E8944A);}
+  .mini.clay span.ch{background:linear-gradient(145deg,#EDA487,#D97757);}
 
   /* ---------- tabs ---------- */
   .tabs{
@@ -228,8 +230,10 @@
   .mini .av{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;flex:0 0 auto;margin-right:1px;}
   .mini .av svg{display:block;width:21px;height:21px;overflow:visible;animation:floaty 3.6s ease-in-out infinite;}
   .mini.org .av svg{animation-delay:-1.5s;}
+  .mini.clay .av svg{animation-delay:-2.6s;}
   .ch-eye{transform-box:fill-box;transform-origin:center;animation:blink 5.4s ease-in-out infinite;}
   .mini.org .ch-eye{animation-delay:-2.7s;}
+  .mini.clay .ch-eye{animation-delay:-1.3s;}
   .ch-ear{transform-box:fill-box;transform-origin:50% 92%;animation:earTwitch 4.8s ease-in-out infinite;}
   .ch-ear.r{animation-delay:-.7s;}
   .mini.org .ch-ear{animation-duration:5.6s;}
@@ -294,6 +298,7 @@
     animation:auraPulse 4.3s ease-in-out infinite;
   }
   #hotBunny .aura{animation-delay:-2.1s;}
+  #hotClaude .aura{animation-delay:-1.2s;}
   @keyframes auraPulse{
     0%,100%{opacity:.3;transform:scale(.93);}
     50%{opacity:.78;transform:scale(1.07);}
@@ -368,13 +373,14 @@
       <div class="mark" aria-hidden="true"><i class="o"></i><i class="n"></i></div>
       <div class="titles">
         <h1>언니들의 비서실</h1>
-        <p>은😻 언니 &amp; 유영하다 · 5개 파트 가동 중</p>
+        <p>은😻 언니 &amp; 유영하다 · 6개 파트 가동 중</p>
       </div>
     </div>
     <div class="head-side">
       <div class="snapshot"><b></b>SNAPSHOT · 12.01</div>
       <span class="mini lav" aria-label="언니"><span class="av" data-mini="cat" aria-hidden="true"></span>언니</span>
       <span class="mini org" aria-label="언니님"><span class="av" data-mini="bunny" aria-hidden="true"></span>언니님</span>
+      <span class="mini clay" aria-label="클로드"><span class="av" data-mini="claude" aria-hidden="true"></span>클로드</span>
     </div>
   </header>
 
@@ -382,6 +388,7 @@
     <button class="tab" role="tab" data-id="" aria-selected="true"><span class="t-ic">🏢</span>오피스</button>
     <button class="tab" role="tab" data-id="teach" aria-selected="false"><span class="t-ic">🎓</span>강사 업무</button>
     <button class="tab" role="tab" data-id="blog" aria-selected="false"><span class="t-ic">✍️</span>블로그·클립</button>
+    <button class="tab" role="tab" data-id="video" aria-selected="false"><span class="t-ic">🎬</span>영상 구성</button>
     <button class="tab" role="tab" data-id="gallery" aria-selected="false"><span class="t-ic">🖼️</span>유영하다 갤러리</button>
     <button class="tab" role="tab" data-id="travel" aria-selected="false"><span class="t-ic">✈️</span>여행 준비</button>
     <button class="tab" role="tab" data-id="life" aria-selected="false"><span class="t-ic">🧺</span>개인·생활</button>
@@ -389,10 +396,10 @@
 
   <section class="card hero" id="hero">
     <div class="label">언니들의 비서실 · WORKSPACE</div>
-    <h2>오늘 챙길 <em>5개 파트</em>가<br>준비돼 있어요</h2>
+    <h2>오늘 챙길 <em>6개 파트</em>가<br>준비돼 있어요</h2>
     <p>지도 위 핀을 누르면 그 자리의 파트가 바로 열려요.</p>
     <div class="chips">
-      <span class="chip"><i></i>가동 5파트</span>
+      <span class="chip"><i></i>가동 6파트</span>
       <span class="chip red"><i></i>오늘 자립센터·클립</span>
       <span class="chip org"><i></i>D-16 홋카이도</span>
     </div>
@@ -400,11 +407,11 @@
 
   <section class="card map-card" id="mapCard">
     <div class="map-head">
-      <div class="label">OFFICE MAP · 5 ROOMS</div>
+      <div class="label">OFFICE MAP · 6 ROOMS</div>
       <div class="hint">핀을 눌러 이동</div>
     </div>
     <div class="map" id="map">
-      <img src="./office-map.png" alt="라일락 고양이 언니와 오렌지 토끼 언니님이 함께 일하는 아이소메트릭 사무실" width="1024" height="1024" decoding="async">
+      <img src="./office-map.png" alt="라일락 고양이 언니와 오렌지 토끼 언니님, 테라코타 클로드가 함께 일하는 아이소메트릭 사무실" width="1254" height="1254" decoding="async">
 
       <span class="lamp-glow" aria-hidden="true"></span>
 
@@ -425,11 +432,15 @@
 
       <div class="bubble" id="bubCat" style="left:33%;top:33.5%" role="status" aria-live="polite">오늘 할 일 챙겨 뒀어요! 🐱</div>
       <div class="bubble" id="bubBunny" style="left:64%;top:29.5%" role="status" aria-live="polite">유영하다 갤러리 화이팅! 🐰</div>
+      <div class="bubble" id="bubClaude" style="left:44.5%;top:60.5%" role="status" aria-live="polite">영상 구성 · 브이로그 대본 작성 중 🎬</div>
 
       <button class="hotspot" id="hotCat" type="button" style="left:33%;top:53%" aria-label="언니 캐릭터 — 말 걸어 보기">
         <span class="aura" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span>
       </button>
       <button class="hotspot" id="hotBunny" type="button" style="left:64.5%;top:51%" aria-label="언니님 캐릭터 — 말 걸어 보기">
+        <span class="aura" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span>
+      </button>
+      <button class="hotspot" id="hotClaude" type="button" style="left:44.5%;top:71.5%" aria-label="클로드 캐릭터 — 말 걸어 보기">
         <span class="aura" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span>
       </button>
     </div>
@@ -472,6 +483,17 @@
       ]
     },
     {
+      id:"video", emoji:"🎬", name:"영상 구성", pin:"영상 구성", x:44.5, y:86,
+      accent:"#D97757", tint:"rgba(217,119,87,.16)",
+      meta:"클로드 · 영상 구성실",
+      summary:"영상 구성 · 브이로그 대본 · 릴스/쇼츠 기획",
+      items:[
+        {tag:"진행 중", tone:"info", title:"영상 구성 · 브이로그 대본", note:"클로드와 함께 대본·컷 구성 작성 중", pri:true},
+        {tag:"기획", tone:"info", title:"릴스 · 쇼츠 기획", note:"은쌤이랑 짧은 영상 아이디어·훅 문장 정리"},
+        {tag:"협업", tone:"info", title:"자막 · 내레이션 다듬기", note:"영상 올리기 전 문장·타이밍 점검"}
+      ]
+    },
+    {
       id:"gallery", emoji:"🖼️", name:"유영하다 갤러리", pin:"갤러리", x:55, y:15,
       accent:"#A08BD8", tint:"rgba(160,139,216,.16)",
       meta:"제주시 이도이동 · 대관·클래스",
@@ -500,7 +522,7 @@
       ]
     },
     {
-      id:"life", emoji:"🧺", name:"개인·생활", pin:"개인·생활", x:46, y:87,
+      id:"life", emoji:"🧺", name:"개인·생활", pin:"개인·생활", x:68, y:76,
       accent:"#D0796E", tint:"rgba(208,121,110,.15)",
       meta:"오늘 일정 · 운동·식단 · 생활 체크",
       summary:"20분 홈트 상·하체 순환 · 저녁 1재료 2메뉴(두부+버섯)",
@@ -543,7 +565,7 @@
   }
 
   function renderOverview(){
-    var html = '<div class="ov-head"><div class="label">PARTS AT A GLANCE</div><div class="cnt">5개 파트</div></div>';
+    var html = '<div class="ov-head"><div class="label">PARTS AT A GLANCE</div><div class="cnt">' + PARTS.length + '개 파트</div></div>';
     html += '<div class="empty">핀을 누르거나 아래 파트를 눌러 바로 열 수 있어요.</div><div class="rows">';
     PARTS.forEach(function(p){
       html += '<button class="row" type="button" data-open="' + p.id + '">' +
@@ -603,7 +625,8 @@
       }
       var activeTab = tabOf(p ? p.id : "");
       if (activeTab && activeTab.parentNode.scrollWidth > activeTab.parentNode.clientWidth){
-        activeTab.parentNode.scrollTo({left: activeTab.offsetLeft - 12, behavior:"smooth"});
+        try { activeTab.parentNode.scrollTo({left: activeTab.offsetLeft - 12, behavior:"smooth"}); }
+        catch(e){ activeTab.parentNode.scrollLeft = activeTab.offsetLeft - 12; }
       }
     }
   }
@@ -646,6 +669,24 @@
         '<circle cx="27.3" cy="25.2" r=".72" fill="#FFFFFF" opacity=".95"/>' +
         '<path d="M20.9 30.3h2.2l-1.1 1.5z" fill="#D9736A"/>' +
         '<path d="M22 31.8c-1 0-1.7.7-1.7 1.5M22 31.8c1 0 1.7.7 1.7 1.5" stroke="#8E5C3E" stroke-width="1.05" fill="none" stroke-linecap="round"/>' +
+      '</svg>',
+    claude:
+      '<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+        '<circle cx="13.3" cy="13.6" r="5.5" fill="#C4643F"/>' +
+        '<circle cx="13.3" cy="13.9" r="3" fill="#E8987A"/>' +
+        '<circle cx="30.7" cy="13.6" r="5.5" fill="#C4643F"/>' +
+        '<circle cx="30.7" cy="13.9" r="3" fill="#E8987A"/>' +
+        '<circle cx="22" cy="26.6" r="13.2" fill="#DB7C59"/>' +
+        '<ellipse cx="22" cy="30.6" rx="7" ry="4.8" fill="#F6C4A9" opacity=".8"/>' +
+        '<ellipse cx="14.5" cy="29.3" rx="2.2" ry="1.35" fill="#E5643F" opacity=".5"/>' +
+        '<ellipse cx="29.5" cy="29.3" rx="2.2" ry="1.35" fill="#E5643F" opacity=".5"/>' +
+        '<ellipse class="ch-eye" cx="17.2" cy="24.8" rx="2" ry="2.35" fill="#3A241D"/>' +
+        '<ellipse class="ch-eye" cx="26.8" cy="24.8" rx="2" ry="2.35" fill="#3A241D"/>' +
+        '<circle cx="17.9" cy="24" r=".72" fill="#FFFFFF" opacity=".95"/>' +
+        '<circle cx="27.5" cy="24" r=".72" fill="#FFFFFF" opacity=".95"/>' +
+        '<path d="M20.9 28.9h2.2l-1.1 1.5z" fill="#8E4A33"/>' +
+        '<path d="M22 30.4c-1 0-1.7.7-1.7 1.5M22 30.4c1 0 1.7.7 1.7 1.5" stroke="#8E4A33" stroke-width="1.05" fill="none" stroke-linecap="round"/>' +
+        '<g transform="translate(32 32.4) rotate(-12)"><rect x="-2.6" y="-4.4" width="9.2" height="7.2" rx="1.2" fill="#4A382F"/><path d="M-2.6 -4.4h9.2v1.9h-9.2z" fill="#FFFFFF" opacity=".9"/><path d="M0.4 -4.2l-2.2 1.7M3.3 -4.2l-2.2 1.7M6.2 -4.2l-2.2 1.7" stroke="#4A382F" stroke-width=".75"/></g>' +
       '</svg>'
   };
 
@@ -666,13 +707,21 @@
       "핀 눌러서 파트 열어 봐요 ✨",
       "홋카이도 D-16, 설레네요! 🧳",
       "오늘도 수고 많아요, 언니 🐇"
+    ],
+    claude: [
+      "영상 구성 · 브이로그 대본 작성 중 🎬",
+      "은쌤이랑 릴스·쇼츠 기획 중!",
+      "컷 나누고 자막 타이밍 맞추는 중 ⏱️",
+      "다음 브이로그, 스토리보드부터 짜 볼까요? ✨"
     ]
   };
-  var ICONS = ["💜", "💗", "⭐", "✨", "🤍", "🐾"];
-  var idx = { cat: 0, bunny: 0 };
-  var bubbles = { cat: document.getElementById("bubCat"), bunny: document.getElementById("bubBunny") };
-  var hots = { cat: document.getElementById("hotCat"), bunny: document.getElementById("hotBunny") };
+  var ICONS = ["💜", "💗", "⭐", "✨", "🤍", "🐾", "🎬", "🧡"];
+  var idx = { cat: 0, bunny: 0, claude: 0 };
+  var bubbles = { cat: document.getElementById("bubCat"), bunny: document.getElementById("bubBunny"), claude: document.getElementById("bubClaude") };
+  var hots = { cat: document.getElementById("hotCat"), bunny: document.getElementById("hotBunny"), claude: document.getElementById("hotClaude") };
+  var ORDER = ["cat", "bunny", "claude"];
   var autoOn = "cat";
+  var step = 0;
   var pausedUntil = 0;
 
   function say(who){
@@ -726,6 +775,7 @@
       e.stopPropagation();
       pausedUntil = Date.now() + 13000;
       autoOn = who;
+      step = ORDER.indexOf(who) > -1 ? ORDER.indexOf(who) : step;
       say(who);
       h.classList.remove("is-hit");
       void h.offsetWidth;
@@ -739,7 +789,8 @@
   setTimeout(function(){ say("cat"); }, 900);
   setInterval(function(){
     if (Date.now() < pausedUntil) return;
-    autoOn = autoOn === "cat" ? "bunny" : "cat";
+    step = (step + 1) % ORDER.length;
+    autoOn = ORDER[step];
     say(autoOn);
   }, 4200);
 })();

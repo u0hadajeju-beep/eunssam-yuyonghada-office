@@ -1,7 +1,7 @@
 {
   "name": "언니들의 비서실",
   "short_name": "언니들의 비서실",
-  "description": "언니들의 비서실 — 은😻 언니 & 유영하다 5개 파트 대시보드",
+  "description": "언니들의 비서실 — 은😻 언니 & 유영하다 · 클로드 6개 파트 대시보드",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
