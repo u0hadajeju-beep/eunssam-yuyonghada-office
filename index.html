@@ -200,6 +200,11 @@
   .tag.priority{background:#FBF0CF;color:#9A7413;}
   .tag.date{background:#E7F0E8;color:#4F7B5A;}
   .tag.info{background:#EFEDF7;color:#6B5E9B;}
+  .tag.urgent{background:#C22B1B;color:#FFF6F2;font-weight:900;letter-spacing:.03em;padding:3px 7px;
+    box-shadow:0 1px 4px rgba(194,43,27,.28);}
+  .item.urgent{background:#FFF4F1;border-color:#E9A79A;box-shadow:inset 3px 0 0 #C22B1B;}
+  .item.urgent h4{color:#B32312;font-weight:900;}
+  .item.urgent p{color:#A6594B;}
   .item h4{margin:0;font-size:13px;font-weight:800;letter-spacing:-.03em;line-height:1.38;color:#352D26;}
   .item p{margin:0;font-size:11px;color:#8E8170;font-weight:600;line-height:1.45;}
   .empty{font-size:11.5px;color:#A69784;font-weight:700;padding:2px 2px 0;}
@@ -480,23 +485,18 @@
       id:"blog", emoji:"✍️", name:"블로그·클립", pin:"블로그·클립", x:74, y:64,
       accent:"#E8944A", tint:"rgba(232,148,74,.15)",
       meta:"소니아 블로그 · 크리에이터샵 · 클립",
-      summary:"오늘 클립 24,000원 4주 플랜 유지 · 임시저장 3편 발행 · 파우치 필수템 등록 · 못산템 D-5",
+      summary:"오늘 클립 24,000원 4주 플랜 유지 · 임시저장 3편 발행(무인양품·아고다·에치고유자와) · 파우치 필수템 8종 등록 · 못산템 D-5",
       items:[
-        {tag:"12월 플랜 · 유지", tone:"priority", title:"오늘 클립 챌린지 24,000원 달성 플랜 (12/1~12/28)", note:"동영상 16개 + 게시물 28개 완료 → 월 최대 24,000원 · 4주 플랜 그대로 진행", pri:true},
-        {tag:"완료 · 12/4", tone:"date", title:"블로그 2편 직접 발행 — 다이소 크리스마스마켓 · 이시우치 마루야마 스키장", note:"은😻님이 직접 업로드"},
+        {tag:"12월 플랜 · 유지", tone:"priority", title:"오늘 클립 챌린지 24,000원 달성 플랜 (12/1~12/28)", note:"동영상 16개 + 게시물 28개 → 월 최대 24,000원 · 4주 플랜 그대로 진행", pri:true},
         {tag:"발행 대기 · 임시저장", tone:"today", title:"무인양품 12월 신상 발행 (풀세트 완료)", note:"썸네일·31장 워터마크·가격·지도·핑크 네임카드 준비 완료", pri:true},
         {tag:"발행 대기 · 임시저장", tone:"today", title:"아고다 12월 할인코드 · 에치고유자와역 상점가 발행"},
-        {tag:"운영 전환", tone:"priority", title:"네이버 로그인 금지 합의 — 키워드 챌린지(242개) 포함 직접 업로드", note:"비서는 10:30 알림 + 초안·썸네일·워터마크 전달로 지원", pri:true},
+        {tag:"네이버 키워드 · 10:30", tone:"priority", title:"키워드 챌린지 242개 직접 업로드", note:"네이버 로그인 금지 합의 · 비서는 10:30 알림 + 초안·썸네일·워터마크 전달로 지원", pri:true},
         {tag:"크리에이터샵 · 등록 대기", tone:"priority", title:"'스키장·겨울여행 파우치 필수템' 코너 등록 (추천 상품 8종)", note:"12/4 새 테마 선택 · 뷰티 +3% 추가 수수료 연계 · 가이드 전달 완료", pri:true},
-        {tag:"네이버 클립", tone:"today", title:"클립 추가 업로드 대기", note:"12/1 정낭집 첫 클립 이후 추가분 없음 · 1주차 클립 채우기"},
         {tag:"D-5 · 12/10", tone:"date", title:"크리에이터샵 '못산템' 이벤트", note:"참여 준비"},
         {tag:"2주차 · 12/8~12/14", tone:"date", title:"동영상 5개 · 게시물 9개 (8,000원 · 추가미션)", note:"에치고유자와 쇼츠 구성안 활용 / 게시물 9개"},
         {tag:"3주차 · 12/15~12/21", tone:"date", title:"동영상 3개 · 게시물 5개 (4,000원)", note:"12/17 다락휴 · 12/18 홋카이도 출국 이동샷 포함"},
         {tag:"4주차 · 12/22~12/28", tone:"date", title:"동영상 5개 · 게시물 9개 (8,000원 · 추가미션)", note:"후라노 현지 직찍 15초 컷으로 채우기 / 게시물 9개"},
-        {tag:"공통 규칙", tone:"info", title:"장소태그 + #오늘클립챌린지 필수", note:"블로그·쇼핑커넥트 태그 제외 · 다이소·무인양품은 #크리스마스 보너스 태그 병행"},
-        {tag:"완료 · 12/3", tone:"date", title:"다나카야 료칸(224502574135) 발행 · 다이소·무인양품 임시저장 완료", note:"에치고유자와 이시우치역 다나카야 료칸 발행 · 노형동 다이소 크리스마스·제주 무인양품 12월 신상 풀세트 임시저장"},
-        {tag:"완료 · 12/3", tone:"date", title:"키워드 챌린지 총 242개 · 구글 지도 리뷰 3곳(7일차)", note:"인플루언서 키워드 3개 추가 · 7일차 지도 리뷰 3곳 등록"},
-        {tag:"완료 · 유지", tone:"date", title:"크리에이터샵 컬렉션 2개 · 블로그 공유 설정", note:"대형 캐리어 14종·방한템 9종(총 30개) 공개 · CCL·자동출처·우클릭 금지 유지"}
+        {tag:"공통 규칙", tone:"info", title:"장소태그 + #오늘클립챌린지 필수", note:"블로그·쇼핑커넥트 태그 제외 · 다이소·무인양품은 #크리스마스 보너스 태그 병행"}
       ]
     },
     {
@@ -550,8 +550,9 @@
       id:"life", emoji:"🧺", name:"개인·생활", pin:"개인·생활", x:68, y:76,
       accent:"#D0796E", tint:"rgba(208,121,110,.15)",
       meta:"수업 없는 토요일 · 운동·식단 · 일본어 3회차",
-      summary:"10:00 일본어 3회차 · 전신 유산소·유연성 20분 · 저녁 1재료 2메뉴(생선구이+브로콜리)",
+      summary:"🚨 운전면허 적성검사 긴급 · 10:00 일본어 3회차 · 전신 유산소·유연성 20분 · 저녁 1재료 2메뉴(생선구이+브로콜리)",
       items:[
+        {tag:"🚨 긴급 · 은😻님", tone:"urgent", title:"🚨 운전면허 적성검사 (긴급)", note:"기한 놓치지 않게 오늘 바로 확인하기", pri:true},
         {tag:"매일 루틴 · 08:30 / 20:30", tone:"info", title:"유영하다 · 식단 & 운동 챙기기 루틴", note:"아침 8:30 오늘의 1재료 2메뉴(남편 한식+다이어트식) · 20분 운동 추천 → 저녁 8:30 실행 체크"},
         {tag:"오늘 · 10:00", tone:"today", title:"🇯🇵 일본어 여행 회화 모닝콜 3회차", note:"수업 없는 토요일 · '오카이케 오네가이시마스' 복습 + 길·화장실·역 묻기", pri:true},
         {tag:"오늘 · 20분", tone:"today", title:"유영하다 · 오늘의 운동 (전신 유산소·유연성)", note:"제자리 빠른 걷기·스텝터치로 10분 + 전신 스트레칭 10분"},
@@ -560,7 +561,7 @@
         {tag:"은😻님 · 오늘 일정", tone:"today", title:"모던하우스 세일 (종일) · 오빠 스키장 일정 취소", note:"오늘은 세일 구경 · 스키장 일정은 취소된 상태"},
         {tag:"은😻님 · 새 루틴", tone:"date", title:"매일 아침 08:30 날개뼈 체조 루틴 신규 가동", note:"유영하다 08:30 식단 루틴과 같은 시간대"},
         {tag:"은😻님 · 주말 휴식", tone:"info", title:"12월 화·목·금 헬스장 루틴 — 토요일은 휴식", note:"다음 운동은 12/8(화) · 12/18 홋카이도 대비 기초 체력·하체·코어"},
-        {tag:"은😻님 · 체크", tone:"info", title:"운전면허 적성검사 · 오빠 여드름 약 구매", note:"제주포스시스템 비즈월렛 해제 · 블리자드·카카오게임즈 탈퇴"}
+        {tag:"은😻님 · 체크", tone:"info", title:"제주포스시스템 비즈월렛 해제 · 블리자드·카카오게임즈 탈퇴"}
       ]
     }
   ];
@@ -618,7 +619,7 @@
       '<button class="back" type="button" id="backBtn">← 오피스</button></div>';
     html += '<div class="items">';
     p.items.forEach(function(it){
-      html += '<div class="item' + (it.pri ? ' pri' : '') + '">' +
+      html += '<div class="item' + (it.pri ? ' pri' : '') + (it.tone === 'urgent' ? ' urgent' : '') + '">' +
         '<div class="item-top"><span class="tag ' + it.tone + '">' + it.tag + '</span></div>' +
         '<h4>' + it.title + '</h4>' +
         (it.note ? '<p>' + it.note + '</p>' : '') +
